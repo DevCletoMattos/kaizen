@@ -61,6 +61,7 @@ flutter build apk --release
 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Histórias de usuário e escopo do MVP |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Arquitetura, estrutura de pastas e decisões (ADRs) |
 | [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Tokens de design e como viram `ThemeData` |
+| [docs/FIGMA_GUIDE.md](docs/FIGMA_GUIDE.md) | Roteiro passo a passo para montar o design no Figma |
 | [docs/SECURITY_GUIDELINES.md](docs/SECURITY_GUIDELINES.md) | Boas práticas de segurança e privacidade |
 | [docs/TEST_STRATEGY.md](docs/TEST_STRATEGY.md) | O que testar e como |
 | [docs/ANDROID.md](docs/ANDROID.md) | Ambiente, emulador, aparelho e builds no Android |
