@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Enquanto o repositório só tem documentação, os passos abaixo são pulados.
       # Depois do `flutter create`, este passo pode ser removido junto com os `if:`.
