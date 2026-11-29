@@ -2,7 +2,7 @@
 
 Fonte única de cores, tipografia, espaçamento e componentes. O Figma e o código usam **os mesmos nomes de tokens**: o que muda no Figma muda em `lib/core/theme/` e vice-versa.
 
-Base: Material 3 (`useMaterial3: true`). Os valores abaixo são uma **proposta inicial**; ajuste no Figma e atualize este arquivo.
+Base: Material 3 (`useMaterial3: true`). Os valores abaixo são uma **proposta inicial**; ajuste no Figma e atualize este arquivo. O passo a passo para montar o Figma está em [FIGMA_GUIDE.md](FIGMA_GUIDE.md).
 
 ## 1. Cores
 
