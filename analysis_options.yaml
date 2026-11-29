@@ -1,0 +1,14 @@
+# Regras de análise estática (ver docs/TEST_STRATEGY.md, seção 4).
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+
+linter:
+  rules:
+    - prefer_const_constructors
+    - prefer_final_locals
+    - avoid_print

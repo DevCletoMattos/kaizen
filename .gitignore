@@ -6,4 +6,34 @@ android/key.properties
 *.mobileprovision
 .env
 
-# O `flutter create` adiciona as demais regras do Flutter a este arquivo
+# Arquivos de sistema e IDE
+.DS_Store
+*.swp
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# Flutter / Dart
+**/doc/api/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Símbolos de build ofuscado
+/build/symbols/
+app.*.symbols
+app.*.map.json
+
+# Android
+/android/app/debug
+/android/app/profile
+/android/app/release
