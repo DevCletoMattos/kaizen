@@ -57,7 +57,7 @@ flutter build apk --release
 
 | Documento | Conteúdo |
 |---|---|
-| [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | Contexto do projeto para pessoas e para o Claude (pode ser usado como `CLAUDE.md`) |
+| [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | Contexto do projeto para pessoas e para o Claude (importado pelo `CLAUDE.md`) |
 | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Histórias de usuário e escopo do MVP |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Arquitetura, estrutura de pastas e decisões (ADRs) |
 | [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Tokens de design e como viram `ThemeData` |
