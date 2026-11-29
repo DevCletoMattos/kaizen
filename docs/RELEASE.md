@@ -105,7 +105,7 @@ jobs:
           generate_release_notes: true
 ```
 
-> As versões das actions (`@v4`, `@v2`) eram as atuais quando este guia foi escrito; o Dependabot avisa quando houver novas.
+> As versões das actions (como `@v7` e `@v2`) eram as atuais quando este guia foi escrito; o Dependabot avisa quando houver novas.
 
 ## Etapa 2: Google Play (depois da v1.0.0)
 
