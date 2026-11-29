@@ -1,6 +1,6 @@
 # PROJECT_CONTEXT.md
 
-> Este arquivo descreve o projeto para quem chega agora, humano ou IA. Copie-o como `CLAUDE.md` na raiz do repositório para que o Claude Code o leia automaticamente.
+> Este arquivo descreve o projeto para quem chega agora, humano ou IA. O `CLAUDE.md` da raiz importa este arquivo, então o Claude Code o lê automaticamente.
 
 ## O que é
 
@@ -18,7 +18,8 @@ Também no MVP: notificação local de lembrete e tema claro/escuro. Fora do MVP
 
 ## Stack
 
-- Flutter stable, Dart com null safety
+- Flutter stable (3.50 quando o projeto foi criado), Dart 3.14
+- Widgets Material vêm de `package:material_ui/material_ui.dart`, não de `package:flutter/material.dart` (mudança do Flutter 3.47)
 - Estado: `flutter_riverpod`
 - Dados: `sqflite` (SQLite local)
 - Notificações: `flutter_local_notifications` + `timezone`
@@ -33,6 +34,7 @@ lib/
   app.dart                 # MaterialApp.router, temas, rotas
   core/
     theme/                 # tokens e ThemeData (ver DESIGN_SYSTEM.md)
+    router/app_router.dart # rotas (go_router) em um provider
     utils/date_utils.dart  # conversão DateTime <-> 'YYYY-MM-DD'
   features/habits/
     domain/                # Habit, CheckIn, streak_calculator.dart (Dart puro)

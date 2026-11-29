@@ -19,8 +19,8 @@ Meta de cobertura: **90%+ em `domain/`**, sem meta rígida no resto. Cobertura �
 `lib/features/habits/domain/streak_calculator.dart` é Dart puro e recebe a data de "hoje" como parâmetro. Nunca chame `DateTime.now()` dentro da lógica, senão o teste depende do dia em que roda.
 
 ```dart
-int currentStreak(Set<String> checkIns, {required DateTime today});
-int bestStreak(Set<String> checkIns);
+int currentStreak(Iterable<String> checkIns, {required DateTime today});
+int bestStreak(Iterable<String> checkIns, {required DateTime today});
 ```
 
 Casos obrigatórios:

@@ -72,8 +72,8 @@ jobs:
   android:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
@@ -105,7 +105,7 @@ jobs:
           generate_release_notes: true
 ```
 
-> As versões das actions (`@v4`, `@v2`) eram as atuais quando este guia foi escrito; o Dependabot avisa quando houver novas.
+> As versões das actions (como `@v7` e `@v2`) eram as atuais quando este guia foi escrito; o Dependabot avisa quando houver novas.
 
 ## Etapa 2: Google Play (depois da v1.0.0)
 

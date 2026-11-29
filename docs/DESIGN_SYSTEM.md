@@ -106,7 +106,7 @@ abstract final class AppRadius {
 
 ```dart
 // lib/core/theme/app_theme.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'app_tokens.dart';
 
 abstract final class AppTheme {
@@ -149,7 +149,7 @@ MaterialApp.router(
 );
 ```
 
-> `fromSeed` gera um esquema próximo da tabela acima. Se quiser os valores exatos do Figma, troque por `ColorScheme(...)` com as cores exportadas do Material Theme Builder. O nome da classe do tema de card pode variar entre versões do Flutter (`CardTheme`/`CardThemeData`); siga o que o `flutter analyze` indicar.
+> O código real está em `lib/core/theme/`. A partir do Flutter 3.47 os widgets Material são importados de `package:material_ui/material_ui.dart` (o `flutter create` já gera assim). `fromSeed` gera um esquema próximo da tabela acima; se quiser os valores exatos do Figma, troque por `ColorScheme(...)` com as cores exportadas do Material Theme Builder.
 
 Cores dos hábitos ficam em um `ThemeExtension` (`HabitColors`) para ter uma versão clara e uma escura.
 
