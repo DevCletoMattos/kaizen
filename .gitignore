@@ -1,0 +1,9 @@
+# Segredos: nunca commitar (ver docs/SECURITY_GUIDELINES.md)
+*.jks
+*.keystore
+android/key.properties
+*.p12
+*.mobileprovision
+.env
+
+# O `flutter create` adiciona as demais regras do Flutter a este arquivo

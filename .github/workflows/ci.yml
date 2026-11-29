@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # Enquanto o repositório só tem documentação, os passos abaixo são pulados.
+      # Depois do `flutter create`, este passo pode ser removido junto com os `if:`.
+      - name: Verificar se o projeto Flutter existe
+        id: check
+        run: |
+          if [ -f pubspec.yaml ]; then echo "flutter=true" >> "$GITHUB_OUTPUT"; else echo "flutter=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-java@v4
+        if: steps.check.outputs.flutter == 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        if: steps.check.outputs.flutter == 'true'
+        with:
+          channel: stable
+          cache: true
+
+      - name: Dependências
+        if: steps.check.outputs.flutter == 'true'
+        run: flutter pub get
+
+      - name: Formatação
+        if: steps.check.outputs.flutter == 'true'
+        run: dart format --set-exit-if-changed .
+
+      - name: Análise estática
+        if: steps.check.outputs.flutter == 'true'
+        run: flutter analyze
+
+      - name: Testes
+        if: steps.check.outputs.flutter == 'true'
+        run: flutter test --coverage
+
+      - name: Build do APK (debug)
+        if: steps.check.outputs.flutter == 'true'
+        run: flutter build apk --debug
+
+      - name: Publicar APK como artefato
+        if: steps.check.outputs.flutter == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 7

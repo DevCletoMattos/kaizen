@@ -1,0 +1,88 @@
+# Kaizen
+
+> Kaizen (改善) é a palavra japonesa para "melhoria contínua": pequenos passos todos os dias.
+
+App mobile (Android e iOS) feito em Flutter para acompanhar hábitos diários. Funciona 100% offline, sem login e sem servidor: seus dados ficam só no seu aparelho.
+
+> Projeto de portfólio criado para aprender desenvolvimento mobile profissional, cobrindo o ciclo completo: documentação, design no Figma, desenvolvimento, testes, CI e publicação.
+
+<!-- Substitua pelos prints reais quando o app estiver pronto -->
+| Lista de hábitos | Criar/editar | Detalhe |
+|---|---|---|
+| _print_ | _print_ | _print_ |
+
+## Funcionalidades (MVP)
+
+- Lista de hábitos com check-in do dia em um toque
+- Criar, editar e excluir hábitos (nome, ícone, cor, lembrete)
+- Tela de detalhe com sequência atual (streak), melhor sequência e calendário do mês
+- Lembrete diário por notificação local
+- Tema claro e escuro (segue o sistema)
+
+## Stack
+
+| Área | Escolha |
+|---|---|
+| Framework | Flutter (Dart), canal stable |
+| Estado | Riverpod (`flutter_riverpod`) |
+| Armazenamento local | `sqflite` |
+| Notificações | `flutter_local_notifications` + `timezone` |
+| Navegação | `go_router` |
+| Testes | `flutter_test`, `mocktail` |
+| CI | GitHub Actions (analyze, testes, build do APK) |
+
+As escolhas e alternativas estão explicadas em [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Como rodar
+
+Pré-requisitos: Flutter SDK (stable), Android Studio ou Xcode com um emulador, VS Code com a extensão Flutter.
+
+```bash
+git clone https://github.com/DevCletoMattos/kaizen.git
+cd kaizen
+flutter pub get
+flutter run
+```
+
+Comandos úteis:
+
+```bash
+flutter analyze          # análise estática
+flutter test             # testes
+flutter test --coverage  # testes com cobertura
+flutter build apk --release
+```
+
+## Documentação
+
+| Documento | Conteúdo |
+|---|---|
+| [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | Contexto do projeto para pessoas e para o Claude (pode ser usado como `CLAUDE.md`) |
+| [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Histórias de usuário e escopo do MVP |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Arquitetura, estrutura de pastas e decisões (ADRs) |
+| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Tokens de design e como viram `ThemeData` |
+| [docs/SECURITY_GUIDELINES.md](docs/SECURITY_GUIDELINES.md) | Boas práticas de segurança e privacidade |
+| [docs/TEST_STRATEGY.md](docs/TEST_STRATEGY.md) | O que testar e como |
+| [docs/RELEASE.md](docs/RELEASE.md) | Versionamento, CI e publicação |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Git flow, commits e pull requests |
+| [CHANGELOG.md](CHANGELOG.md) | Histórico de versões |
+
+## Download
+
+O APK de cada versão fica em [Releases](https://github.com/DevCletoMattos/kaizen/releases).
+
+## Roadmap
+
+- [ ] v0.1.0: CRUD de hábitos e check-in diário
+- [ ] v0.2.0: detalhe com streak e calendário
+- [ ] v0.3.0: lembretes e tema escuro
+- [ ] v1.0.0: APK no GitHub Releases
+- [ ] Depois: Play Store (teste interno) e TestFlight
+
+## Autor
+
+**Cleto Mattos** · [GitHub](https://github.com/DevCletoMattos)
+
+## Licença
+
+[MIT](LICENSE)
