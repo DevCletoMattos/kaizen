@@ -11,6 +11,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Projeto Flutter base: tema claro e escuro, rotas das 3 telas, tela inicial com estado vazio e formulário com validação do nome.
 - Cálculo da sequência atual e da melhor sequência, com testes.
 - Guias de desenvolvimento Android e iOS.
+- Hábitos salvos no aparelho com SQLite: criar um hábito pelo nome, ver a lista real com a sequência atual e marcar ou desmarcar o check-in de hoje.
 
 <!--
 Modelo para cada versão:

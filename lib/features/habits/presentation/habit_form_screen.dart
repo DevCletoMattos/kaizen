@@ -1,22 +1,26 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_tokens.dart';
 import '../domain/habit.dart';
+import 'habit_providers.dart';
 
 /// Tela 2: criar ou editar um hábito.
 ///
-/// Por enquanto só valida o nome. Salvar chega junto com a camada de dados.
-class HabitFormScreen extends StatefulWidget {
+/// Por enquanto cria hábitos só com o nome, usando ícone e cor padrão.
+/// Escolher ícone e cor e editar um hábito chegam nos próximos PRs.
+class HabitFormScreen extends ConsumerStatefulWidget {
   const HabitFormScreen({super.key, this.habitId});
 
   /// `null` ao criar; o id do hábito ao editar.
   final int? habitId;
 
   @override
-  State<HabitFormScreen> createState() => _HabitFormScreenState();
+  ConsumerState<HabitFormScreen> createState() => _HabitFormScreenState();
 }
 
-class _HabitFormScreenState extends State<HabitFormScreen> {
+class _HabitFormScreenState extends ConsumerState<HabitFormScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
 
@@ -28,9 +32,13 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
     super.dispose();
   }
 
-  void _save() {
+  Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
-    // TODO(dados): salvar no repositório e voltar para a lista.
+    // TODO(editar): carregar e atualizar o hábito quando _isEditing.
+    if (_isEditing) return;
+    await ref.read(habitsProvider.notifier).create(_nameController.text);
+    // A tela pode ter sido fechada enquanto o banco salvava.
+    if (mounted) context.pop();
   }
 
   @override
