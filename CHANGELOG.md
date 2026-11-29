@@ -10,6 +10,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Documentação inicial do projeto: README, contexto, requisitos, arquitetura, design system, segurança, testes, release e guia de contribuição.
 - Projeto Flutter base: tema claro e escuro, rotas das 3 telas, tela inicial com estado vazio e formulário com validação do nome.
 - Cálculo da sequência atual e da melhor sequência, com testes.
+- Guias de desenvolvimento Android e iOS.
 
 <!--
 Modelo para cada versão:

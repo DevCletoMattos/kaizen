@@ -6,7 +6,8 @@ Mesmo sendo um projeto de uma pessoa, seguimos o fluxo de um time: isso é parte
 
 1. Instale o Flutter (stable) e rode `flutter doctor` até tudo ficar ✓.
 2. VS Code com as extensões **Flutter** e **Dart**.
-3. `flutter pub get` e `flutter run`.
+3. Prepare a plataforma: [docs/ANDROID.md](docs/ANDROID.md) e, se tiver um Mac, [docs/IOS.md](docs/IOS.md).
+4. `flutter pub get` e `flutter run`.
 
 Configuração sugerida do VS Code (`.vscode/settings.json`):
 

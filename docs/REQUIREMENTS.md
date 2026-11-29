@@ -72,7 +72,7 @@ Regra de sequência: ver "Regra de streak" em `PROJECT_CONTEXT.md`.
 - **Offline:** nenhuma funcionalidade depende de internet.
 - **Desempenho:** abrir o app e mostrar a lista em menos de 1 s em um aparelho intermediário; check-in sem atraso perceptível.
 - **Acessibilidade:** áreas de toque de pelo menos 48x48 dp, contraste AA, rótulos de leitor de tela nos botões de ícone, layout funcionando com fonte do sistema em 130%.
-- **Plataformas:** Android 7.0 (API 24) ou superior e iOS 13 ou superior (_suposição: ajustar para o mínimo que o Flutter stable suportar_).
+- **Plataformas:** Android 7.0 (API 24) ou superior e iOS 15 ou superior (mínimos do Flutter 3.50; ver `ANDROID.md` e `IOS.md`).
 - **Privacidade:** nenhum dado sai do aparelho. Ver `SECURITY_GUIDELINES.md`.
 
 ## Fora do escopo do MVP

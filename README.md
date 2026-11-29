@@ -35,7 +35,7 @@ As escolhas e alternativas estão explicadas em [docs/ARCHITECTURE.md](docs/ARCH
 
 ## Como rodar
 
-Pré-requisitos: Flutter SDK (stable), Android Studio ou Xcode com um emulador, VS Code com a extensão Flutter.
+Pré-requisitos: Flutter SDK (stable), VS Code com a extensão Flutter e um emulador ou aparelho. O passo a passo de cada plataforma está em [docs/ANDROID.md](docs/ANDROID.md) e [docs/IOS.md](docs/IOS.md).
 
 ```bash
 git clone https://github.com/DevCletoMattos/kaizen.git
@@ -63,6 +63,8 @@ flutter build apk --release
 | [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Tokens de design e como viram `ThemeData` |
 | [docs/SECURITY_GUIDELINES.md](docs/SECURITY_GUIDELINES.md) | Boas práticas de segurança e privacidade |
 | [docs/TEST_STRATEGY.md](docs/TEST_STRATEGY.md) | O que testar e como |
+| [docs/ANDROID.md](docs/ANDROID.md) | Ambiente, emulador, aparelho e builds no Android |
+| [docs/IOS.md](docs/IOS.md) | Ambiente, simulador, iPhone e builds no iOS (exige Mac) |
 | [docs/RELEASE.md](docs/RELEASE.md) | Versionamento, CI e publicação |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Git flow, commits e pull requests |
 | [CHANGELOG.md](CHANGELOG.md) | Histórico de versões |
