@@ -1,6 +1,6 @@
 # Guia de desenvolvimento iOS
 
-Como preparar o ambiente, rodar e depurar o Kaizen no iOS. Este guia cobre só o que é específico do projeto; para detalhes, siga os links da documentação oficial.
+Como preparar o ambiente, rodar e depurar o Kaizen no iOS. Este guia cobre só o que é específico do projeto; para detalhes, veja a [documentação do Flutter](https://docs.flutter.dev/) e o [roteiro prático](https://docs.flutter.dev/learn/pathway).
 
 > **Importante:** compilar para iOS exige um **Mac com Xcode**. No Windows ou no Linux dá para escrever todo o código e testar no Android, mas não dá para rodar no simulador nem no iPhone. Veja as alternativas na seção 7.
 

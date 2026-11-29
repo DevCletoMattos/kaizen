@@ -69,6 +69,13 @@ flutter build apk --release
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Git flow, commits e pull requests |
 | [CHANGELOG.md](CHANGELOG.md) | Histórico de versões |
 
+## Referências de estudo
+
+Este é um projeto de aprendizado. As fontes oficiais usadas como base:
+
+- [Documentação do Flutter](https://docs.flutter.dev/): referência de widgets, plataformas, testes e publicação
+- [Roteiro prático do Flutter](https://docs.flutter.dev/learn/pathway): trilha de aprendizado recomendada pelo time do Flutter
+
 ## Download
 
 O APK de cada versão fica em [Releases](https://github.com/DevCletoMattos/kaizen/releases).

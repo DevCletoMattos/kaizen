@@ -1,6 +1,6 @@
 # Guia de desenvolvimento Android
 
-Como preparar o ambiente, rodar e depurar o Kaizen no Android. Este guia cobre só o que é específico do projeto; para detalhes, siga os links da documentação oficial.
+Como preparar o ambiente, rodar e depurar o Kaizen no Android. Este guia cobre só o que é específico do projeto; para detalhes, veja a [documentação do Flutter](https://docs.flutter.dev/) e o [roteiro prático](https://docs.flutter.dev/learn/pathway).
 
 ## Configuração do projeto
 
