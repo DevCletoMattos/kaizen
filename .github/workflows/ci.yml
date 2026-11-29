@@ -58,7 +58,7 @@ jobs:
 
       - name: Publicar APK como artefato
         if: steps.check.outputs.flutter == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: app-debug-apk
           path: build/app/outputs/flutter-apk/app-debug.apk
