@@ -86,3 +86,4 @@ flutter build apk --release
 - Rode `flutter analyze` e `flutter test` antes de dizer que terminou.
 - Não adicione pacotes novos sem justificar e perguntar antes.
 - Siga as decisões em `docs/ARCHITECTURE.md`; se uma precisar mudar, proponha um novo ADR.
+- Ao explicar um conceito do Flutter, aponte a página correspondente da [documentação oficial](https://docs.flutter.dev/) ou do [roteiro prático](https://docs.flutter.dev/learn/pathway).
