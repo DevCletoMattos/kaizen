@@ -79,7 +79,7 @@ Não commitar certificados nem perfis (`*.p12`, `*.mobileprovision`). Eles já e
 |---|---|
 | Lembretes (`flutter_local_notifications`) | Pedir permissão em tempo de execução; configurar o delegate de notificações no `AppDelegate.swift`. Seguir o README do plugin. |
 | Ícone do app | `flutter_launcher_icons` gera o ícone 1024x1024 sem transparência (exigência da Apple) |
-| Splash | `flutter_native_splash` gera a LaunchScreen |
+| Splash | Feita sem pacote: `LaunchScreen.storyboard` com a cor nomeada `LaunchBackground` (clara e escura) e a `LaunchImage` gerada por `tool/generate_brand_images_test.dart` |
 | TestFlight / App Store | Conta paga, assinatura e envio (ver `RELEASE.md`) |
 
 ## 7. Sem Mac?
