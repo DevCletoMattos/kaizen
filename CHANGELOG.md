@@ -17,6 +17,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Splash de abertura: nativa no Android e no iOS (clara e escura) e animação curta em que o arco e a seta do logo crescem e o nome aparece.
 - Escolha de ícone e cor ao criar um hábito, com o ícone já na cor escolhida e nomes em português para o leitor de tela.
 - Editar nome, ícone e cor de um hábito e excluir um hábito com confirmação, pela tela de detalhe. Excluir apaga também os check-ins.
+- Tela Hoje no estilo do Figma: data e frase no topo, faixa da semana com os dias em que algum hábito foi feito, card "Seu ritmo de hoje" com a porcentagem e a barra de progresso, e a contagem "N dias de constância" em cada hábito.
 
 <!--
 Modelo para cada versão:
