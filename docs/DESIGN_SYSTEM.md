@@ -159,3 +159,24 @@ Cores dos hábitos ficam em um `ThemeExtension` (`HabitColors`) para ter uma ver
 - Não usar só cor para indicar estado: check-in feito também mostra ✓.
 - `Semantics`/`tooltip` em todo botão que só tem ícone (ex.: "Marcar Beber água como feito").
 - Testar com fonte do sistema grande e com leitor de tela (TalkBack/VoiceOver).
+
+## 8. Marca
+
+Fonte da verdade: [`design/logo/splash logo.svg`](../design/logo/splash%20logo.svg). O símbolo é redesenhado em código em `lib/core/brand/kaizen_logo.dart` com as mesmas coordenadas e cores, para ficar nítido em qualquer tamanho e poder ser animado na splash.
+
+| Peça | No código | Observação |
+|---|---|---|
+| Símbolo (K + seta no círculo) | `KaizenLogo` | `ringProgress` e `arrowProgress` animam o arco e a seta |
+| Nome "kaizen" + "HÁBITO DIÁRIO" | `KaizenWordmark` | Fonte do sistema em peso 800/700 (o SVG usa Inter) |
+| Ícone do app | `assets/icon/` | Gerado do `KaizenLogo` por `tool/generate_icon_test.dart`; depois `dart run flutter_launcher_icons` |
+
+Cores da marca (`BrandColors`), fixas nos dois temas:
+
+| Token | Valor | Uso |
+|---|---|---|
+| `emerald500` | `#10B981` | Nome "kaizen", meio do arco |
+| `emerald300` / `emerald600` | `#6EE7B7` / `#059669` | Degradê da seta |
+| `emerald400` / `emerald800` | `#34D399` / `#047857` | Pontas do degradê do arco |
+| `emerald900` | `#065F46` | Base da haste do K |
+| `disk` | `#061F15` | Disco atrás do K |
+| `iconBackground` | `#0B3D2E` | Fundo do ícone do app |

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 180" width="540" height="180" fill="none">
+  <defs>
+    
+    <linearGradient id="circle-grad" x1="20" y1="150" x2="160" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#047857" />   
+      <stop offset="50%" stop-color="#10B981" />  
+      <stop offset="100%" stop-color="#34D399" /> 
+    </linearGradient>
+
+    <linearGradient id="arrow-grad" x1="80" y1="100" x2="165" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#6EE7B7" />
+    </linearGradient>
+
+    <linearGradient id="k-grad" x1="40" y1="130" x2="120" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#065F46" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+
+    
+    <filter id="subtle-shadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="-1" dy="2" stdDeviation="3" flood-color="#022C22" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  
+  <g transform="translate(15, 10)">
+    
+    <circle cx="90" cy="80" r="54" fill="#061F15" />
+
+    
+    <path d="M 64 128 A 54 54 0 1 1 126 36" stroke="url(#circle-grad)" stroke-width="13" stroke-linecap="round" fill="none" />
+
+    
+    <path d="M 62 48 L 62 112" stroke="url(#k-grad)" stroke-width="13" stroke-linecap="round" fill="none" />
+
+    
+    <path d="M 62 82 Q 81 85 96 122" stroke="url(#circle-grad)" stroke-width="13" stroke-linecap="round" fill="none" filter="url(#subtle-shadow)" />
+
+    
+    <path d="M 62 82 Q 86 69 133 33" stroke="url(#arrow-grad)" stroke-width="13" stroke-linecap="round" fill="none" filter="url(#subtle-shadow)" />
+
+    
+    <path d="M 112 30 L 136 29 L 134 53" stroke="url(#arrow-grad)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  </g>
+
+  
+  
+  <text x="195" y="96" fill="#10B981" font-family="Inter, system-ui, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, sans-serif" font-size="64" font-weight="800" letter-spacing="-2">kaizen</text>
+
+  
+  <text x="198" y="126" fill="#4B5563" font-family="Inter, system-ui, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, sans-serif" font-size="16" font-weight="700" letter-spacing="5.5">HÁBITO DIÁRIO</text>
+</svg>
