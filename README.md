@@ -7,7 +7,7 @@ App mobile (Android e iOS) feito em Flutter para acompanhar hábitos diários. F
 > Projeto de portfólio criado para aprender desenvolvimento mobile profissional, cobrindo o ciclo completo: documentação, design no Figma, desenvolvimento, testes, CI e publicação.
 
 <!-- Substitua pelos prints reais quando o app estiver pronto -->
-| Lista de hábitos | Criar/editar | Detalhe |
+| Hoje | Criar/editar | Detalhe |
 |---|---|---|
 | _print_ | _print_ | _print_ |
 
@@ -83,10 +83,15 @@ O APK de cada versão fica em [Releases](https://github.com/DevCletoMattos/kaize
 
 ## Roadmap
 
-- [ ] v0.1.0: CRUD de hábitos e check-in diário
-- [ ] v0.2.0: detalhe com streak e calendário
-- [ ] v0.3.0: lembretes e tema escuro
+O design do Figma entra em fases: primeiro o que faz parte do MVP, depois o resto (barra inferior, tela Progresso, repetição por dia da semana e meta diária).
+
+- [x] v0.1.0: CRUD de hábitos e check-in diário
+- [x] v0.2.0: detalhe com streak e calendário
+- [ ] v0.3.0: lembretes e tema escuro (tema escuro pronto; **próximo passo: lembretes, US11**)
 - [ ] v1.0.0: APK no GitHub Releases
+
+Também já estão prontos: logo e ícone do app, splash animada, escolha de ícone e cor, e a tela Hoje no estilo do Figma. Nenhuma versão foi lançada ainda; o que já entrou está no [CHANGELOG.md](CHANGELOG.md), em "Não lançado".
+
 - [ ] Depois: Play Store (teste interno) e TestFlight
 
 ## Autor

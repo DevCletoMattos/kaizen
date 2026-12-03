@@ -146,7 +146,7 @@ Igual a `lib/features/habits/presentation/widgets/check_in_button.dart`.
 ### 6.2 `StreakBadge`
 
 - [ ] Texto em `bodyMedium`, cor `onSurfaceVariant`.
-- [ ] Propriedade `days`: `zero` mostra "Comece hoje"; `one` mostra "🔥 1 dia"; `many` mostra "🔥 7 dias". São os textos de `_streakLabel` em `habit_card.dart`.
+- [ ] Propriedade `days`: `zero` mostra "Comece hoje"; `one` mostra "1 dia de constância"; `many` mostra "7 dias de constância". São os textos de `_streakLabel` em `habit_card.dart`.
 
 > O `DESIGN_SYSTEM.md` descreve o badge com `labelLarge`, mas o card usa `bodyMedium`. Escolha um no Figma e alinhe o outro lado depois.
 
@@ -185,7 +185,7 @@ Igual a `lib/features/habits/presentation/widgets/habit_card.dart`.
   - `future`: número em `outline`, sem toque (não dá para marcar dias futuros).
 - [ ] `MonthCalendar`: cabeçalho com o mês ("novembro de 2026", `titleMedium`) e as setas `chevron_left` e `chevron_right`; linha com D S T Q Q S S em `labelSmall` cor `onSurfaceVariant`; grade de 7 colunas e até 6 linhas de `CalendarDay`.
 
-> No Brasil a semana costuma começar no domingo. Decida no Figma e anote no `DESIGN_SYSTEM.md`, porque o código vai precisar seguir a mesma regra.
+> Decidido: a semana começa na segunda-feira, como no design da tela Hoje (ver `DESIGN_SYSTEM.md`).
 
 ### 6.7 `EmptyState`
 
@@ -193,7 +193,7 @@ Igual a `_EmptyState` em `habit_list_screen.dart`.
 
 - [ ] Coluna centralizada, padding `space/lg`: ícone `self_improvement` de 64 na cor `primary`; gap 16; "Nenhum hábito ainda" em `headlineSmall`; gap 8; "Pequenos passos todos os dias. Crie seu primeiro hábito." em `bodyMedium` cor `onSurfaceVariant`.
 
-> O `REQUIREMENTS.md` (US04) pede um botão para criar o primeiro hábito no estado vazio. Hoje o app usa o botão flutuante "Novo hábito" para isso. Vale desenhar as duas opções e escolher.
+> Decidido: o estado vazio tem o botão "Criar primeiro hábito" (US04), e o botão **+** fica no cabeçalho da tela Hoje. O app não usa mais o botão flutuante.
 
 ### 6.8 Teste claro e escuro
 
