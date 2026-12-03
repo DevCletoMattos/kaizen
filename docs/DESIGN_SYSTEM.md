@@ -168,7 +168,8 @@ Fonte da verdade: [`design/logo/splash logo.svg`](../design/logo/splash%20logo.s
 |---|---|---|
 | Símbolo (K + seta no círculo) | `KaizenLogo` | `ringProgress` e `arrowProgress` animam o arco e a seta |
 | Nome "kaizen" + "HÁBITO DIÁRIO" | `KaizenWordmark` | Fonte do sistema em peso 800/700 (o SVG usa Inter) |
-| Ícone do app | `assets/icon/` | Gerado do `KaizenLogo` por `tool/generate_icon_test.dart`; depois `dart run flutter_launcher_icons` |
+| Splash | `SplashScreen` + imagens nativas | A nativa mostra a "semente" (disco, K e começo da seta); a animada faz o arco e a seta crescerem e mostra o nome. Fundo `splashLight` / `splashDark` |
+| Ícone do app | `assets/icon/` | Gerado do `KaizenLogo` por `tool/generate_brand_images_test.dart`; depois `dart run flutter_launcher_icons` |
 
 Cores da marca (`BrandColors`), fixas nos dois temas:
 
@@ -180,3 +181,4 @@ Cores da marca (`BrandColors`), fixas nos dois temas:
 | `emerald900` | `#065F46` | Base da haste do K |
 | `disk` | `#061F15` | Disco atrás do K |
 | `iconBackground` | `#0B3D2E` | Fundo do ícone do app |
+| `splashLight` / `splashDark` | `#F3FAF6` / `#0E1A15` | Fundo da splash nativa e da animada |

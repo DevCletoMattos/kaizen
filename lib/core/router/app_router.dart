@@ -4,14 +4,21 @@ import 'package:go_router/go_router.dart';
 import '../../features/habits/presentation/habit_detail_screen.dart';
 import '../../features/habits/presentation/habit_form_screen.dart';
 import '../../features/habits/presentation/habit_list_screen.dart';
+import '../../features/splash/splash_screen.dart';
 
 /// Rotas do app (ver ADR-005 em docs/ARCHITECTURE.md).
 ///
 /// Fica em um provider para que cada `ProviderScope` (por exemplo, em cada
-/// teste) tenha seu próprio roteador, começando na rota `/`.
+/// teste) tenha seu próprio roteador, começando na splash.
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
+    // O app abre na splash animada, que leva para a lista (`/`) ao terminar.
+    initialLocation: '/splash',
     routes: [
+      GoRoute(
+        path: '/splash',
+        builder: (context, state) => const SplashScreen(),
+      ),
       GoRoute(
         path: '/',
         builder: (context, state) => const HabitListScreen(),

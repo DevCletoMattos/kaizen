@@ -95,7 +95,7 @@ Quando cada funcionalidade chegar, esta é a parte Android dela:
 |---|---|
 | Lembretes (`flutter_local_notifications`) | Permissões `POST_NOTIFICATIONS` (Android 13+) e `RECEIVE_BOOT_COMPLETED`; receivers do plugin no manifest; pedir a permissão em tempo de execução. Seguir o README do plugin. |
 | Ícone do app | `flutter_launcher_icons` gera os ícones normais e adaptativos (Android 8+) |
-| Splash | `flutter_native_splash` (Android 12+ usa a API de splash do sistema) |
+| Splash | Feita sem pacote: `drawable/launch_background.xml` (Android 6 a 11), `values-v31/styles.xml` (API de splash do Android 12+) e a cor `splash_background` em `values/` e `values-night/`. Imagens geradas por `tool/generate_brand_images_test.dart` |
 | Release assinada | `signingConfigs.release` lendo `key.properties` (ver `RELEASE.md`) |
 
 ## 7. Builds

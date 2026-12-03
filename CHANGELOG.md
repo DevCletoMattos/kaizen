@@ -14,6 +14,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Hábitos salvos no aparelho com SQLite: criar um hábito pelo nome, ver a lista real com a sequência atual e marcar ou desmarcar o check-in de hoje.
 - Tela de detalhe do hábito: sequência atual, melhor sequência, check-ins do mês e calendário mensal em que dá para marcar ou desmarcar dias passados.
 - Logo do Kaizen desenhado em código a partir do SVG oficial e ícone do app novo no Android (incluindo ícone adaptativo) e no iOS.
+- Splash de abertura: nativa no Android e no iOS (clara e escura) e animação curta em que o arco e a seta do logo crescem e o nome aparece.
 
 <!--
 Modelo para cada versão:

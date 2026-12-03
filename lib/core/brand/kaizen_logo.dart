@@ -22,6 +22,12 @@ abstract final class BrandColors {
 
   /// Fundo do ícone do app.
   static const iconBackground = Color(0xFF0B3D2E);
+
+  /// Fundo da splash (nativa e animada) no tema claro.
+  static const splashLight = Color(0xFFF3FAF6);
+
+  /// Fundo da splash (nativa e animada) no tema escuro.
+  static const splashDark = Color(0xFF0E1A15);
 }
 
 /// O símbolo do Kaizen: um K dentro de um círculo aberto, com o braço de
@@ -116,6 +122,9 @@ class KaizenLogoPainter extends CustomPainter {
   /// O arco é desenhado em sentido horário, de baixo para cima pela
   /// esquerda, até [ringProgress].
   void _paintRing(Canvas canvas) {
+    // Com 0, nem desenha: um traço de comprimento zero com ponta redonda
+    // ainda viraria um ponto.
+    if (ringProgress <= 0) return;
     final ring = Path()
       ..moveTo(64, 128)
       ..arcToPoint(

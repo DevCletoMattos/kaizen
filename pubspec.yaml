@@ -97,7 +97,7 @@ flutter:
   # see https://flutter.dev/to/font-from-package
 
 # Ícone do app. Os PNGs de assets/icon/ são gerados a partir do KaizenLogo
-# (ver tool/generate_icon_test.dart). Para regenerar: dart run flutter_launcher_icons
+# (ver tool/generate_brand_images_test.dart). Para regenerar: dart run flutter_launcher_icons
 # e depois desfaça a mudança que ele faz em ios/Runner.xcodeproj/project.pbxproj
 # (ele troca GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS para "AppIcon", um bug).
 flutter_launcher_icons:

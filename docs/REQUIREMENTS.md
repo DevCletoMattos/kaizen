@@ -61,11 +61,18 @@ Regra de sequência: ver "Regra de streak" em `PROJECT_CONTEXT.md`.
 | US11 | Como usuário, quero receber uma notificação diária no horário que escolhi. | P1 |
 | US12 | Como usuário, quero que o app siga o tema claro ou escuro do sistema. | P0 |
 | US13 | Como usuário, quero escolher o tema manualmente nas configurações. | P2 |
+| US14 | Como usuário, quero ver uma abertura curta com a marca do app, sem atrasar o uso. | P1 |
 
 **Critérios de aceite (US11):**
 - O app pede permissão de notificação só quando o usuário ativa um lembrete.
 - Se a permissão for negada, o app continua funcionando e mostra como ativar depois.
 - Tocar na notificação abre o app.
+
+**Critérios de aceite (US14):**
+- A splash nativa e a animada começam iguais (mesma cor de fundo, mesmo símbolo no mesmo lugar), sem salto na troca.
+- A animação dura no máximo 1 s e o banco abre antes dela, sem espera extra.
+- Com "remover animações" ligado no aparelho, o app vai direto para a lista.
+- Funciona no tema claro e no escuro.
 
 ## Requisitos não funcionais
 
