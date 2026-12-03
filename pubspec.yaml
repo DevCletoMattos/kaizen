@@ -52,6 +52,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   sqflite_common_ffi: ^2.4.7
   mocktail: ^1.0.5
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -94,3 +95,16 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# Ícone do app. Os PNGs de assets/icon/ são gerados a partir do KaizenLogo
+# (ver tool/generate_icon_test.dart). Para regenerar: dart run flutter_launcher_icons
+# e depois desfaça a mudança que ele faz em ios/Runner.xcodeproj/project.pbxproj
+# (ele troca GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS para "AppIcon", um bug).
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
+  min_sdk_android: 24
+  adaptive_icon_background: "#0B3D2E" # BrandColors.iconBackground
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  remove_alpha_ios: true
