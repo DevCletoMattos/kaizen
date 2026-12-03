@@ -93,7 +93,14 @@ void main() {
     await tapDay(tester, '2026-03-08');
 
     verify(() => repository.toggleCheckIn(1, '2026-03-08')).called(1);
-    // 8, 9 e 10 agora são seguidos: a sequência atual vai para 3.
+    expect(
+      find.bySemanticsLabel(RegExp(r'^8 de março, feito')),
+      findsOneWidget,
+    );
+
+    // Volta ao topo: a ListView desmonta o que fica longe da área visível.
+    await tester.drag(find.byType(ListView), const Offset(0, 2000));
+    await tester.pumpAndSettle();
     expect(find.text('6 dias'), findsOneWidget); // neste mês
   });
 
