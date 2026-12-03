@@ -11,6 +11,17 @@ Color habitColorOf(ThemeData theme, String key) {
   return theme.extension<HabitColors>()!.of(color);
 }
 
+/// Nome de cada cor para o leitor de tela.
+String habitColorLabel(String key) => switch (key) {
+  'green' => 'Verde',
+  'blue' => 'Azul',
+  'purple' => 'Roxo',
+  'orange' => 'Laranja',
+  'pink' => 'Rosa',
+  'teal' => 'Azul-petróleo',
+  _ => 'Cor',
+};
+
 /// Uma versão de cada cor para o tema claro e outra para o escuro,
 /// para manter o contraste (ver docs/DESIGN_SYSTEM.md).
 @immutable

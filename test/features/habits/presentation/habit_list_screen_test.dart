@@ -111,12 +111,18 @@ void main() {
   testWidgets('formulário com nome válido cria o hábito e volta para a lista', (
     tester,
   ) async {
-    when(() => repository.create(name: 'Ler', createdAt: today))
-        .thenAnswer((_) async {
-          final habit = habitNamed(1, 'Ler');
-          habits = [habit];
-          return habit;
-        });
+    when(
+      () => repository.create(
+        name: 'Ler',
+        icon: defaultHabitIcon,
+        color: defaultHabitColor,
+        createdAt: today,
+      ),
+    ).thenAnswer((_) async {
+      final habit = habitNamed(1, 'Ler');
+      habits = [habit];
+      return habit;
+    });
     await pumpApp(tester);
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
@@ -125,7 +131,14 @@ void main() {
     await tester.tap(find.text('Salvar'));
     await tester.pumpAndSettle();
 
-    verify(() => repository.create(name: 'Ler', createdAt: today)).called(1);
+    verify(
+      () => repository.create(
+        name: 'Ler',
+        icon: defaultHabitIcon,
+        color: defaultHabitColor,
+        createdAt: today,
+      ),
+    ).called(1);
     expect(find.widgetWithText(AppBar, 'Kaizen'), findsOneWidget);
     expect(find.text('Ler'), findsOneWidget);
   });

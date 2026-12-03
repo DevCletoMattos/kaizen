@@ -51,10 +51,16 @@ class HabitsNotifier extends AsyncNotifier<List<HabitListItem>> {
     await reload();
   }
 
-  /// Cria um hábito com ícone e cor padrão (US01).
-  Future<void> create(String name) async {
+  /// Cria um hábito com nome, ícone e cor (US01).
+  Future<void> create({
+    required String name,
+    required String icon,
+    required String color,
+  }) async {
     await _repository.create(
       name: name.trim(),
+      icon: icon,
+      color: color,
       createdAt: ref.read(clockProvider)(),
     );
     await reload();
