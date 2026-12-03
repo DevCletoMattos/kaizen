@@ -74,6 +74,17 @@ class HabitRepository {
     });
   }
 
+  /// Os dias com check-in de um hábito (`YYYY-MM-DD`).
+  Future<Set<String>> getCheckIns(int habitId) async {
+    final rows = await _db.query(
+      _checkIns,
+      columns: ['date'],
+      where: 'habit_id = ?',
+      whereArgs: [habitId],
+    );
+    return {for (final row in rows) row['date']! as String};
+  }
+
   /// Os dias com check-in de cada hábito, agrupados pelo id do hábito.
   Future<Map<int, Set<String>>> getAllCheckIns() async {
     final rows = await _db.query(_checkIns);

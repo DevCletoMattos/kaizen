@@ -12,6 +12,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Cálculo da sequência atual e da melhor sequência, com testes.
 - Guias de desenvolvimento Android e iOS.
 - Hábitos salvos no aparelho com SQLite: criar um hábito pelo nome, ver a lista real com a sequência atual e marcar ou desmarcar o check-in de hoje.
+- Tela de detalhe do hábito: sequência atual, melhor sequência, check-ins do mês e calendário mensal em que dá para marcar ou desmarcar dias passados.
 
 <!--
 Modelo para cada versão:

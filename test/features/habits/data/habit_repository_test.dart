@@ -90,6 +90,16 @@ void main() {
     });
   });
 
+  test('getCheckIns devolve só os dias do hábito pedido', () async {
+    final read = await repository.create(name: 'Ler', createdAt: createdAt);
+    final walk = await repository.create(name: 'Andar', createdAt: createdAt);
+    await repository.toggleCheckIn(read.id, '2026-03-09');
+    await repository.toggleCheckIn(walk.id, '2026-03-10');
+
+    expect(await repository.getCheckIns(read.id), {'2026-03-09'});
+    expect(await repository.getCheckIns(999), isEmpty);
+  });
+
   test('excluir um hábito apaga os check-ins dele', () async {
     final habit = await repository.create(name: 'Ler', createdAt: createdAt);
     await repository.toggleCheckIn(habit.id, '2026-03-10');
