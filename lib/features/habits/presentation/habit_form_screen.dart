@@ -8,27 +8,50 @@ import '../domain/habit.dart';
 import 'habit_providers.dart';
 import 'widgets/habit_pickers.dart';
 
-/// Tela 2: criar ou editar um hábito.
+/// Tela 2: criar (US01) ou editar (US02) um hábito: nome, ícone e cor.
 ///
-/// Por enquanto só cria: nome, ícone e cor. Editar um hábito chega no
-/// próximo PR.
-class HabitFormScreen extends ConsumerStatefulWidget {
+/// Ao editar, esta parte só espera o hábito chegar do banco. Quem desenha
+/// os campos é o [_HabitForm], que já nasce com os valores do hábito.
+class HabitFormScreen extends ConsumerWidget {
   const HabitFormScreen({super.key, this.habitId});
 
   /// `null` ao criar; o id do hábito ao editar.
   final int? habitId;
 
   @override
-  ConsumerState<HabitFormScreen> createState() => _HabitFormScreenState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final id = habitId;
+    if (id == null) return const _HabitForm(initial: null);
+
+    final detail = ref.watch(habitDetailProvider(id));
+    // `AsyncValue(value: ...)` também aceita o estado "recarregando com o
+    // valor anterior", que acontece logo depois de salvar.
+    return switch (detail) {
+      AsyncValue(value: final d?) => _HabitForm(initial: d.habit),
+      AsyncData() => const _Message('Hábito não encontrado.'),
+      AsyncError() => const _Message('Não foi possível carregar este hábito.'),
+      _ => const _Message(null),
+    };
+  }
 }
 
-class _HabitFormScreenState extends ConsumerState<HabitFormScreen> {
-  final _formKey = GlobalKey<FormState>();
-  final _nameController = TextEditingController();
-  String _icon = defaultHabitIcon;
-  String _color = defaultHabitColor;
+class _HabitForm extends ConsumerStatefulWidget {
+  const _HabitForm({required this.initial});
 
-  bool get _isEditing => widget.habitId != null;
+  /// O hábito sendo editado, ou `null` ao criar.
+  final Habit? initial;
+
+  @override
+  ConsumerState<_HabitForm> createState() => _HabitFormState();
+}
+
+class _HabitFormState extends ConsumerState<_HabitForm> {
+  final _formKey = GlobalKey<FormState>();
+  late final _nameController = TextEditingController(
+    text: widget.initial?.name,
+  );
+  late String _icon = widget.initial?.icon ?? defaultHabitIcon;
+  late String _color = widget.initial?.color ?? defaultHabitColor;
 
   @override
   void dispose() {
@@ -38,11 +61,22 @@ class _HabitFormScreenState extends ConsumerState<HabitFormScreen> {
 
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
-    // TODO(editar): carregar e atualizar o hábito quando _isEditing.
-    if (_isEditing) return;
-    await ref
-        .read(habitsProvider.notifier)
-        .create(name: _nameController.text, icon: _icon, color: _color);
+    final notifier = ref.read(habitsProvider.notifier);
+    final initial = widget.initial;
+    if (initial == null) {
+      await notifier.create(
+        name: _nameController.text,
+        icon: _icon,
+        color: _color,
+      );
+    } else {
+      await notifier.edit(
+        initial,
+        name: _nameController.text,
+        icon: _icon,
+        color: _color,
+      );
+    }
     // A tela pode ter sido fechada enquanto o banco salvava.
     if (mounted) context.pop();
   }
@@ -50,7 +84,9 @@ class _HabitFormScreenState extends ConsumerState<HabitFormScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(_isEditing ? 'Editar hábito' : 'Novo hábito')),
+      appBar: AppBar(
+        title: Text(widget.initial == null ? 'Novo hábito' : 'Editar hábito'),
+      ),
       body: Form(
         key: _formKey,
         child: ListView(
@@ -97,6 +133,29 @@ class _SectionTitle extends StatelessWidget {
       child: Semantics(
         header: true,
         child: Text(text, style: Theme.of(context).textTheme.titleSmall),
+      ),
+    );
+  }
+}
+
+/// Tela de edição enquanto carrega ([text] `null`) ou quando deu errado.
+class _Message extends StatelessWidget {
+  const _Message(this.text);
+
+  final String? text;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = this.text;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Editar hábito')),
+      body: Center(
+        child: text == null
+            ? const CircularProgressIndicator()
+            : Padding(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Text(text, textAlign: TextAlign.center),
+              ),
       ),
     );
   }

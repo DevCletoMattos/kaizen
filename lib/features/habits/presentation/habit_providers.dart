@@ -66,6 +66,30 @@ class HabitsNotifier extends AsyncNotifier<List<HabitListItem>> {
     await reload();
   }
 
+  /// Salva nome, ícone e cor de um hábito que já existe (US02).
+  ///
+  /// O nome não é `update` porque o `AsyncNotifier` já tem um método com
+  /// esse nome.
+  Future<void> edit(
+    Habit habit, {
+    required String name,
+    required String icon,
+    required String color,
+  }) async {
+    await _repository.update(
+      habit.copyWith(name: name.trim(), icon: icon, color: color),
+    );
+    // A tela de detalhe fica embaixo do formulário: lê o hábito de novo.
+    ref.invalidate(habitDetailProvider(habit.id));
+    await reload();
+  }
+
+  /// Exclui um hábito e seus check-ins (US03).
+  Future<void> delete(int habitId) async {
+    await _repository.delete(habitId);
+    await reload();
+  }
+
   HabitRepository get _repository => ref.read(habitRepositoryProvider);
 
   /// Busca de novo sem passar pelo estado de carregando, para a lista não
