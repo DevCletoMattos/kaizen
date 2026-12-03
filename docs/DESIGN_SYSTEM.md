@@ -76,12 +76,18 @@ Material Symbols (rounded), já incluídos no Flutter via `Icons`. Lista fixa de
 
 | Componente | Descrição | Estados |
 |---|---|---|
-| `HabitCard` | Ícone + nome + streak curto + botão de check-in à direita | não feito, feito, pressionado |
+| `HabitCard` | Ícone + nome + "N dias de constância" (ou "Comece hoje") + botão de check-in à direita | não feito, feito, pressionado |
 | `CheckInButton` | Círculo 40 dp com borda `outline`; feito = preenchido com a cor do hábito e ícone ✓ | não feito, feito, desabilitado |
-| `StreakBadge` | 🔥 + número de dias, `labelLarge` | 0 dias, >0 dias |
+| `StreakBanner` | Card `primary` no detalhe: 🔥, número de dias em `displaySmall` e frase de incentivo | 0 dias, >0 dias |
+| `WeekStrip` | Tela Hoje: segunda a domingo; dia com pelo menos um hábito feito = círculo `primary`; hoje = borda | feito, vazio, hoje |
+| `TodayProgressCard` | Card `primary` "Seu ritmo de hoje": "N de M hábitos feitos", porcentagem, frase e barra | 0%, parcial, 100% |
 | `MonthCalendar` | Grade 7 colunas; dia feito = círculo preenchido; hoje = borda | feito, vazio, hoje, futuro (desabilitado) |
 | `ColorPicker` / `IconPicker` | Grade de opções com seleção marcada | selecionado, não selecionado |
-| `EmptyState` | Ilustração/ícone + texto + botão | — |
+| `EmptyState` | Ilustração/ícone + texto + botão "Criar primeiro hábito" | — |
+
+A semana começa na **segunda-feira**, tanto na faixa da tela Hoje quanto no calendário do detalhe, como no Figma.
+
+O print das telas do Figma (splash, Hoje, Novo hábito e Sua evolução) fica em [`design/screens/figma-telas.png`](../design/screens/figma-telas.png). Ele é a referência visual enquanto o design entra em fases.
 
 No Figma, crie cada um como componente com variantes para os estados acima.
 
