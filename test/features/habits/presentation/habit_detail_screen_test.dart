@@ -29,6 +29,7 @@ void main() {
     // Toque que não acerta o widget vira erro, não só aviso: senão o teste
     // do dia futuro passaria sem ter tocado no dia.
     WidgetController.hitTestWarningShouldBeFatal = true;
+    addTearDown(() => WidgetController.hitTestWarningShouldBeFatal = false);
     repository = MockHabitRepository();
     // 3 dias seguidos no começo do mês e 2 terminando hoje.
     checkIns = {
@@ -63,13 +64,10 @@ void main() {
 
   Future<void> tapDay(WidgetTester tester, String key) async {
     final day = find.byKey(Key('day-$key'));
-    // A grade do calendário também é um Scrollable (que não rola). Por isso
-    // rolamos a lista da tela, que é o primeiro Scrollable da árvore.
-    await tester.scrollUntilVisible(
-      day,
-      100,
-      scrollable: find.byType(Scrollable).first,
-    );
+    // ensureVisible só muda a posição da rolagem. O pumpAndSettle redesenha
+    // a tela; sem ele, o tap usaria a posição antiga e cairia fora da tela.
+    await tester.ensureVisible(day);
+    await tester.pumpAndSettle();
     await tester.tap(day);
     await tester.pumpAndSettle();
   }
