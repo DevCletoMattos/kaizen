@@ -16,6 +16,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Logo do Kaizen desenhado em código a partir do SVG oficial e ícone do app novo no Android (incluindo ícone adaptativo) e no iOS.
 - Splash de abertura: nativa no Android e no iOS (clara e escura) e animação curta em que o arco e a seta do logo crescem e o nome aparece.
 - Escolha de ícone e cor ao criar um hábito, com o ícone já na cor escolhida e nomes em português para o leitor de tela.
+- Editar nome, ícone e cor de um hábito e excluir um hábito com confirmação, pela tela de detalhe. Excluir apaga também os check-ins.
 
 <!--
 Modelo para cada versão:

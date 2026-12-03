@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_tokens.dart';
@@ -6,6 +7,7 @@ import '../../../core/theme/habit_colors.dart';
 import '../../../core/theme/habit_icons.dart';
 import '../../../core/utils/clock.dart';
 import '../../../core/utils/date_labels.dart';
+import '../domain/habit.dart';
 import '../domain/month_calendar.dart';
 import 'habit_providers.dart';
 import 'widgets/month_calendar.dart';
@@ -26,6 +28,20 @@ class HabitDetailScreen extends ConsumerWidget {
           AsyncData(value: final d?) => d.habit.name,
           _ => 'Hábito',
         }),
+        actions: [
+          if (detail case AsyncData(value: final d?)) ...[
+            IconButton(
+              tooltip: 'Editar',
+              icon: const Icon(Icons.edit_outlined),
+              onPressed: () => context.push('/habit/$habitId/edit'),
+            ),
+            IconButton(
+              tooltip: 'Excluir',
+              icon: const Icon(Icons.delete_outline_rounded),
+              onPressed: () => _confirmDelete(context, ref, d.habit),
+            ),
+          ],
+        ],
       ),
       body: switch (detail) {
         AsyncData(value: final d?) => _DetailBody(detail: d),
@@ -36,6 +52,41 @@ class HabitDetailScreen extends ConsumerWidget {
         _ => const Center(child: CircularProgressIndicator()),
       },
     );
+  }
+
+  /// Pede confirmação antes de excluir (US03): o histórico não volta.
+  Future<void> _confirmDelete(
+    BuildContext context,
+    WidgetRef ref,
+    Habit habit,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Excluir hábito?'),
+        content: Text(
+          '"${habit.name}" e todos os seus check-ins serão apagados. '
+          'Não dá para desfazer.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(context).colorScheme.error,
+            ),
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Excluir'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+
+    await ref.read(habitsProvider.notifier).delete(habit.id);
+    if (context.mounted) context.pop();
   }
 }
 

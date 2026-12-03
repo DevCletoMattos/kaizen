@@ -37,6 +37,17 @@ class Habit {
     );
   }
 
+  /// Uma cópia com os campos que a edição muda (US02). O resto, como
+  /// [createdAt] e [reminderTime], continua igual.
+  Habit copyWith({String? name, String? icon, String? color}) => Habit(
+    id: id,
+    name: name ?? this.name,
+    icon: icon ?? this.icon,
+    color: color ?? this.color,
+    reminderTime: reminderTime,
+    createdAt: createdAt,
+  );
+
   /// Converte para uma linha da tabela `habits`.
   ///
   /// O `id` fica de fora porque é gerado pelo banco e usado no `where`.

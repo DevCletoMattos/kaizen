@@ -128,4 +128,49 @@ void main() {
 
     expect(find.text('Hábito não encontrado.'), findsOneWidget);
   });
+
+  testWidgets('Editar abre o formulário com o hábito', (tester) async {
+    await openDetail(tester);
+
+    await tester.tap(find.byTooltip('Editar'));
+    await tester.pumpAndSettle();
+
+    expect(find.widgetWithText(AppBar, 'Editar hábito'), findsOneWidget);
+    expect(find.widgetWithText(TextFormField, 'Ler'), findsOneWidget);
+  });
+
+  group('Excluir', () {
+    Future<void> openDialog(WidgetTester tester) async {
+      await openDetail(tester);
+      await tester.tap(find.byTooltip('Excluir'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('Cancelar não apaga nada', (tester) async {
+      await openDialog(tester);
+
+      await tester.tap(find.text('Cancelar'));
+      await tester.pumpAndSettle();
+
+      verifyNever(() => repository.delete(any()));
+      expect(find.widgetWithText(AppBar, 'Ler'), findsOneWidget);
+    });
+
+    testWidgets('confirmar apaga e volta para a lista', (tester) async {
+      when(() => repository.delete(1)).thenAnswer((_) async {
+        when(() => repository.getAll()).thenAnswer((_) async => []);
+      });
+      await openDialog(tester);
+
+      expect(
+        find.textContaining('"Ler" e todos os seus check-ins'),
+        findsOneWidget,
+      );
+      await tester.tap(find.widgetWithText(TextButton, 'Excluir'));
+      await tester.pumpAndSettle();
+
+      verify(() => repository.delete(1)).called(1);
+      expect(find.text('Ler'), findsNothing);
+    });
+  });
 }

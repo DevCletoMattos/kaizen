@@ -53,4 +53,24 @@ void main() {
       expect(habit.color, defaultHabitColor);
     });
   });
+
+  test('copyWith troca só o que foi pedido', () {
+    final habit = Habit(
+      id: 7,
+      name: 'Ler',
+      icon: 'book',
+      color: 'blue',
+      reminderTime: '08:30',
+      createdAt: DateTime(2026, 3, 10),
+    );
+
+    final copy = habit.copyWith(name: 'Ler 10 páginas', color: 'pink');
+
+    expect(copy.toMap(), {
+      ...habit.toMap(),
+      'name': 'Ler 10 páginas',
+      'color': 'pink',
+    });
+    expect(copy.id, 7);
+  });
 }

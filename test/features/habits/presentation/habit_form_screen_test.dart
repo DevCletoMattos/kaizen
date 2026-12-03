@@ -17,6 +17,13 @@ final today = DateTime(2026, 3, 10, 9);
 void main() {
   late MockHabitRepository repository;
 
+  setUpAll(() {
+    // O mocktail precisa de um Habit qualquer para o `any()` de update.
+    registerFallbackValue(
+      Habit(id: 0, name: '', icon: '', color: '', createdAt: today),
+    );
+  });
+
   setUp(() {
     repository = MockHabitRepository();
     when(() => repository.getAll()).thenAnswer((_) async => []);
@@ -24,8 +31,9 @@ void main() {
   });
 
   // A tela sem a splash na frente. Embaixo dela fica uma "lista" de mentira,
-  // para onde o formulário volta depois de salvar.
-  Future<void> pumpForm(WidgetTester tester) async {
+  // para onde o formulário volta depois de salvar. [location] `/new` cria;
+  // `/edit` edita o hábito 1.
+  Future<void> pumpForm(WidgetTester tester, {String location = '/new'}) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -35,7 +43,7 @@ void main() {
         child: MaterialApp.router(
           theme: AppTheme.light(),
           routerConfig: GoRouter(
-            initialLocation: '/new',
+            initialLocation: location,
             routes: [
               GoRoute(
                 path: '/',
@@ -44,6 +52,11 @@ void main() {
                   GoRoute(
                     path: 'new',
                     builder: (context, state) => const HabitFormScreen(),
+                  ),
+                  GoRoute(
+                    path: 'edit',
+                    builder: (context, state) =>
+                        const HabitFormScreen(habitId: 1),
                   ),
                 ],
               ),
@@ -128,5 +141,67 @@ void main() {
       ),
     ).called(1);
     expect(find.text('lista'), findsOneWidget);
+  });
+
+  group('editar', () {
+    final habit = Habit(
+      id: 1,
+      name: 'Ler',
+      icon: 'book',
+      color: 'blue',
+      reminderTime: '20:30',
+      createdAt: DateTime(2026, 3, 1),
+    );
+
+    setUp(() {
+      when(() => repository.getById(1)).thenAnswer((_) async => habit);
+      when(() => repository.getCheckIns(1)).thenAnswer((_) async => {});
+      when(() => repository.update(any())).thenAnswer((_) async {});
+    });
+
+    testWidgets('começa com os valores do hábito', (tester) async {
+      await pumpForm(tester, location: '/edit');
+
+      expect(find.widgetWithText(AppBar, 'Editar hábito'), findsOneWidget);
+      expect(find.widgetWithText(TextFormField, 'Ler'), findsOneWidget);
+      expectSelected(tester, 'icon-book', true);
+      expectSelected(tester, 'color-blue', true);
+    });
+
+    testWidgets('salva as mudanças sem perder data e lembrete', (tester) async {
+      await pumpForm(tester, location: '/edit');
+
+      await tester.enterText(find.byType(TextFormField), '  Ler 10 páginas ');
+      await tester.tap(find.byKey(const Key('color-pink')));
+      await tester.tap(find.text('Salvar'));
+      await tester.pumpAndSettle();
+
+      final saved =
+          verify(() => repository.update(captureAny())).captured.single
+              as Habit;
+      expect(saved.id, 1);
+      expect(saved.name, 'Ler 10 páginas');
+      expect(saved.icon, 'book');
+      expect(saved.color, 'pink');
+      expect(saved.reminderTime, '20:30');
+      expect(saved.createdAt, DateTime(2026, 3, 1));
+      verifyNever(
+        () => repository.create(
+          name: any(named: 'name'),
+          createdAt: any(named: 'createdAt'),
+          icon: any(named: 'icon'),
+          color: any(named: 'color'),
+        ),
+      );
+      expect(find.text('lista'), findsOneWidget);
+    });
+
+    testWidgets('hábito que não existe mais mostra mensagem', (tester) async {
+      when(() => repository.getById(1)).thenAnswer((_) async => null);
+
+      await pumpForm(tester, location: '/edit');
+
+      expect(find.text('Hábito não encontrado.'), findsOneWidget);
+    });
   });
 }
