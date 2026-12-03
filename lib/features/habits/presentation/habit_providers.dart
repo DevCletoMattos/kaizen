@@ -5,6 +5,7 @@ import '../../../core/utils/clock.dart';
 import '../../../core/utils/date_utils.dart';
 import '../data/habit_repository.dart';
 import '../domain/habit.dart';
+import '../domain/month_calendar.dart';
 import '../domain/streak_calculator.dart';
 
 /// O banco aberto no `main()`. Não tem valor padrão: o `main()` (ou o teste)
@@ -47,7 +48,7 @@ class HabitsNotifier extends AsyncNotifier<List<HabitListItem>> {
   Future<void> toggleToday(int habitId) async {
     final today = toDateKey(ref.read(clockProvider)());
     await _repository.toggleCheckIn(habitId, today);
-    await _reload();
+    await reload();
   }
 
   /// Cria um hábito com ícone e cor padrão (US01).
@@ -56,14 +57,14 @@ class HabitsNotifier extends AsyncNotifier<List<HabitListItem>> {
       name: name.trim(),
       createdAt: ref.read(clockProvider)(),
     );
-    await _reload();
+    await reload();
   }
 
   HabitRepository get _repository => ref.read(habitRepositoryProvider);
 
   /// Busca de novo sem passar pelo estado de carregando, para a lista não
   /// piscar a cada toque.
-  Future<void> _reload() async {
+  Future<void> reload() async {
     final items = await _load();
     if (ref.mounted) state = AsyncData(items);
   }
@@ -81,5 +82,68 @@ class HabitsNotifier extends AsyncNotifier<List<HabitListItem>> {
           streak: currentStreak(checkIns[habit.id] ?? const {}, today: now),
         ),
     ];
+  }
+}
+
+/// Um hábito como a tela de detalhe mostra: com todos os check-ins e as
+/// duas sequências já calculadas.
+class HabitDetail {
+  const HabitDetail({
+    required this.habit,
+    required this.checkIns,
+    required this.currentStreak,
+    required this.bestStreak,
+  });
+
+  final Habit habit;
+  final Set<String> checkIns;
+  final int currentStreak;
+  final int bestStreak;
+}
+
+/// Detalhe de um hábito pelo id. `null` se o hábito não existe mais.
+///
+/// `family` cria um estado para cada id. `autoDispose` descarta o estado ao
+/// sair da tela, então os dados são lidos de novo a cada vez que ela abre.
+final habitDetailProvider = AsyncNotifierProvider.autoDispose
+    .family<HabitDetailNotifier, HabitDetail?, int>(HabitDetailNotifier.new);
+
+class HabitDetailNotifier extends AsyncNotifier<HabitDetail?> {
+  HabitDetailNotifier(this.habitId);
+
+  final int habitId;
+
+  @override
+  Future<HabitDetail?> build() {
+    ref.watch(habitRepositoryProvider);
+    return _load();
+  }
+
+  /// Marca ou desmarca um dia no calendário (US07). Dias futuros são
+  /// ignorados.
+  Future<void> toggleDay(DateTime day) async {
+    final today = ref.read(clockProvider)();
+    if (isFutureDay(day, today: today)) return;
+
+    await _repository.toggleCheckIn(habitId, toDateKey(day));
+    final detail = await _load();
+    if (ref.mounted) state = AsyncData(detail);
+    // A lista mostra o check-in de hoje e a sequência: atualiza também.
+    await ref.read(habitsProvider.notifier).reload();
+  }
+
+  HabitRepository get _repository => ref.read(habitRepositoryProvider);
+
+  Future<HabitDetail?> _load() async {
+    final habit = await _repository.getById(habitId);
+    if (habit == null) return null;
+    final checkIns = await _repository.getCheckIns(habitId);
+    final today = ref.read(clockProvider)();
+    return HabitDetail(
+      habit: habit,
+      checkIns: checkIns,
+      currentStreak: currentStreak(checkIns, today: today),
+      bestStreak: bestStreak(checkIns, today: today),
+    );
   }
 }

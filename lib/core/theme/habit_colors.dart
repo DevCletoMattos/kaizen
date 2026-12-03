@@ -3,6 +3,14 @@ import 'package:material_ui/material_ui.dart';
 /// Cores que o usuário pode escolher para um hábito. A chave é salva no banco.
 enum HabitColor { green, blue, purple, orange, pink, teal }
 
+/// A cor do tema atual para a chave [key] salva no banco.
+///
+/// Chave desconhecida cai no verde, a cor padrão.
+Color habitColorOf(ThemeData theme, String key) {
+  final color = HabitColor.values.asNameMap()[key] ?? HabitColor.green;
+  return theme.extension<HabitColors>()!.of(color);
+}
+
 /// Uma versão de cada cor para o tema claro e outra para o escuro,
 /// para manter o contraste (ver docs/DESIGN_SYSTEM.md).
 @immutable

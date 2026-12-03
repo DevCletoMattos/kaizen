@@ -23,9 +23,7 @@ class HabitCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final habit = item.habit;
-    final colorKey =
-        HabitColor.values.asNameMap()[habit.color] ?? HabitColor.green;
-    final color = theme.extension<HabitColors>()!.of(colorKey);
+    final color = habitColorOf(theme, habit.color);
 
     return Card(
       clipBehavior: Clip.antiAlias,
