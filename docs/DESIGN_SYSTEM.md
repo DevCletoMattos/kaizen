@@ -87,6 +87,8 @@ Material Symbols (rounded), já incluídos no Flutter via `Icons`. Lista fixa de
 
 A semana começa na **segunda-feira**, tanto na faixa da tela Hoje quanto no calendário do detalhe, como no Figma.
 
+O print das telas do Figma (splash, Hoje, Novo hábito e Sua evolução) fica em [`design/screens/figma-telas.png`](../design/screens/figma-telas.png). Ele é a referência visual enquanto o design entra em fases.
+
 No Figma, crie cada um como componente com variantes para os estados acima.
 
 ## 6. Do Figma para o código
