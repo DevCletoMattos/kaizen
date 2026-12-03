@@ -19,6 +19,23 @@ const _monthNames = [
   'dezembro',
 ];
 
+const _weekdayNames = [
+  'segunda',
+  'terça',
+  'quarta',
+  'quinta',
+  'sexta',
+  'sábado',
+  'domingo',
+];
+
+/// Ex.: `quarta`.
+String weekdayLabel(DateTime date) => _weekdayNames[date.weekday - 1];
+
+/// Ex.: `QUA`, `SÁB`.
+String weekdayShortLabel(DateTime date) =>
+    weekdayLabel(date).substring(0, 3).toUpperCase();
+
 /// Ex.: `Março de 2026`.
 String monthLabel(DateTime date) {
   final name = _monthNames[date.month - 1];

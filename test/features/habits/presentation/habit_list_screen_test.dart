@@ -51,7 +51,7 @@ void main() {
     await pumpApp(tester);
 
     expect(find.text('Nenhum hábito ainda'), findsOneWidget);
-    expect(find.text('Novo hábito'), findsOneWidget);
+    expect(find.text('Criar primeiro hábito'), findsOneWidget);
   });
 
   testWidgets('mostra os hábitos salvos com a sequência atual', (tester) async {
@@ -63,7 +63,7 @@ void main() {
     await pumpApp(tester);
 
     expect(find.text('Ler'), findsOneWidget);
-    expect(find.text('🔥 2 dias'), findsOneWidget);
+    expect(find.text('2 dias de constância'), findsOneWidget);
     expect(find.text('Caminhar'), findsOneWidget);
     expect(find.text('Comece hoje'), findsOneWidget);
   });
@@ -85,13 +85,57 @@ void main() {
 
     verify(() => repository.toggleCheckIn(1, '2026-03-10')).called(1);
     expect(find.byTooltip('Desmarcar Ler de hoje'), findsOneWidget);
-    expect(find.text('🔥 1 dia'), findsOneWidget);
+    expect(find.text('1 dia de constância'), findsOneWidget);
+  });
+
+  testWidgets('cabeçalho mostra a data de hoje', (tester) async {
+    await pumpApp(tester);
+
+    expect(find.text('TERÇA, 10 DE MARÇO'), findsOneWidget);
+  });
+
+  testWidgets('card de progresso conta os hábitos feitos hoje', (tester) async {
+    habits = [habitNamed(1, 'Ler'), habitNamed(2, 'Caminhar')];
+    checkIns = {
+      1: {'2026-03-10'},
+    };
+
+    await pumpApp(tester);
+
+    expect(find.text('1 de 2 hábitos feitos'), findsOneWidget);
+    expect(find.text('50%'), findsOneWidget);
+    expect(find.text('2 para hoje'), findsOneWidget);
+  });
+
+  testWidgets('semana marca os dias com algum hábito feito', (tester) async {
+    habits = [habitNamed(1, 'Ler'), habitNamed(2, 'Caminhar')];
+    // O dia 8 é domingo da semana passada: fica fora da faixa.
+    checkIns = {
+      1: {'2026-03-08', '2026-03-09'},
+      2: {'2026-03-10'},
+    };
+
+    await pumpApp(tester);
+
+    expect(find.byKey(const Key('week-2026-03-08')), findsNothing);
+    expect(
+      find.bySemanticsLabel('segunda, 9 de março, com hábito feito'),
+      findsOneWidget,
+    );
+    expect(
+      find.bySemanticsLabel('terça, 10 de março, hoje, com hábito feito'),
+      findsOneWidget,
+    );
+    expect(
+      find.bySemanticsLabel('quarta, 11 de março, sem hábito feito'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('botão de criar abre o formulário', (tester) async {
     await pumpApp(tester);
 
-    await tester.tap(find.byType(FloatingActionButton));
+    await tester.tap(find.byTooltip('Novo hábito'));
     await tester.pumpAndSettle();
 
     expect(find.widgetWithText(AppBar, 'Novo hábito'), findsOneWidget);
@@ -99,7 +143,7 @@ void main() {
 
   testWidgets('formulário não salva com nome vazio', (tester) async {
     await pumpApp(tester);
-    await tester.tap(find.byType(FloatingActionButton));
+    await tester.tap(find.byTooltip('Novo hábito'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Salvar'));
@@ -124,7 +168,7 @@ void main() {
       return habit;
     });
     await pumpApp(tester);
-    await tester.tap(find.byType(FloatingActionButton));
+    await tester.tap(find.byTooltip('Novo hábito'));
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextFormField), '  Ler  ');
@@ -139,7 +183,7 @@ void main() {
         createdAt: today,
       ),
     ).called(1);
-    expect(find.widgetWithText(AppBar, 'Kaizen'), findsOneWidget);
+    expect(find.text('Um dia de cada vez.'), findsOneWidget);
     expect(find.text('Ler'), findsOneWidget);
   });
 }

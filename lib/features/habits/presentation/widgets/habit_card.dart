@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/theme/habit_colors.dart';
 import '../../../../core/theme/habit_icons.dart';
+import '../../../../core/utils/date_labels.dart';
 import '../habit_providers.dart';
 import 'check_in_button.dart';
 
@@ -67,8 +68,5 @@ class HabitCard extends StatelessWidget {
   }
 }
 
-String _streakLabel(int days) => switch (days) {
-  0 => 'Comece hoje',
-  1 => '🔥 1 dia',
-  _ => '🔥 $days dias',
-};
+String _streakLabel(int days) =>
+    days == 0 ? 'Comece hoje' : '${daysLabel(days)} de constância';

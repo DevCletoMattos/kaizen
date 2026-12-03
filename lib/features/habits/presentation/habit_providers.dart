@@ -24,11 +24,15 @@ class HabitListItem {
     required this.habit,
     required this.doneToday,
     required this.streak,
+    this.checkIns = const {},
   });
 
   final Habit habit;
   final bool doneToday;
   final int streak;
+
+  /// Dias com check-in (`YYYY-MM-DD`), para a faixa da semana.
+  final Set<String> checkIns;
 }
 
 /// Lista de hábitos da tela inicial e as ações que mudam essa lista.
@@ -110,6 +114,7 @@ class HabitsNotifier extends AsyncNotifier<List<HabitListItem>> {
           habit: habit,
           doneToday: checkIns[habit.id]?.contains(todayKey) ?? false,
           streak: currentStreak(checkIns[habit.id] ?? const {}, today: now),
+          checkIns: checkIns[habit.id] ?? const {},
         ),
     ];
   }

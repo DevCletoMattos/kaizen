@@ -10,6 +10,15 @@ void main() {
     expect(fullDateLabel(DateTime(2026, 12, 2)), '2 de dezembro de 2026');
   });
 
+  test('dia da semana por extenso e abreviado', () {
+    final wednesday = DateTime(2026, 12, 2);
+    final saturday = DateTime(2026, 12, 5);
+
+    expect(weekdayLabel(wednesday), 'quarta');
+    expect(weekdayShortLabel(wednesday), 'QUA');
+    expect(weekdayShortLabel(saturday), 'SÁB');
+  });
+
   test('daysLabel usa singular só para 1', () {
     expect(daysLabel(0), '0 dias');
     expect(daysLabel(1), '1 dia');
