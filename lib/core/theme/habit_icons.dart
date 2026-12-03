@@ -16,3 +16,21 @@ const _habitIcons = <String, IconData>{
 
 /// O ícone da chave [key], ou o ícone padrão se a chave for desconhecida.
 IconData habitIconOf(String key) => _habitIcons[key] ?? Icons.favorite_rounded;
+
+/// Nome de cada ícone para o leitor de tela (ver docs/REQUIREMENTS.md,
+/// acessibilidade).
+const _habitIconLabels = <String, String>{
+  'water': 'Água',
+  'book': 'Leitura',
+  'walk': 'Caminhada',
+  'run': 'Corrida',
+  'sleep': 'Sono',
+  'meditation': 'Meditação',
+  'food': 'Alimentação',
+  'study': 'Estudo',
+  'music': 'Música',
+  'heart': 'Coração',
+};
+
+/// O nome do ícone [key] para o leitor de tela.
+String habitIconLabel(String key) => _habitIconLabels[key] ?? 'Ícone';
